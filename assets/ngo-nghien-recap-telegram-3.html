@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ngó Nghiên Recap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@600;700;800&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5ed;
+      --ink: #2a3140;
+      --muted: #667085;
+      --line: #d8d1bf;
+      --coral: #ff623b;
+      --paper: #fffdf6;
+      --teal: #088b96;
+      --blue: #4850ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #d8d8d8;
+      font-family: "IBM Plex Sans", Inter, Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .canvas {
+      width: 1200px;
+      height: 900px;
+      overflow: hidden;
+      position: relative;
+      padding: 42px 52px 22px;
+      background: var(--bg);
+    }
+
+    .halftone {
+      position: absolute;
+      pointer-events: none;
+      background-image: radial-gradient(circle, var(--ink) 0 1.6px, transparent 2.1px);
+      background-size: 11px 11px;
+    }
+
+    .halftone.top {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      opacity: 0.88;
+      mask-image: linear-gradient(180deg, #000 0 70%, transparent 100%);
+    }
+
+    .halftone.bottomLeft {
+      left: -36px;
+      bottom: -26px;
+      width: 430px;
+      height: 260px;
+      opacity: 0.88;
+      border-radius: 0 160px 0 0;
+      mask-image: radial-gradient(circle at 0 100%, #000 0 58%, transparent 72%);
+    }
+
+    .halftone.bottomRight {
+      right: -30px;
+      bottom: -28px;
+      width: 420px;
+      height: 250px;
+      opacity: 0.78;
+      border-radius: 160px 0 0 0;
+      mask-image: radial-gradient(circle at 100% 100%, #000 0 58%, transparent 72%);
+    }
+
+    .layout {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 35.5% 64.5%;
+      gap: 30px;
+    }
+
+    .left {
+      position: relative;
+      min-width: 0;
+      padding-top: 12px;
+      padding-bottom: 74px;
+    }
+
+    .kicker {
+      position: relative;
+      z-index: 2;
+      width: fit-content;
+      max-width: 360px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--coral);
+      text-transform: uppercase;
+      margin-bottom: 0;
+      background: rgba(247, 245, 237, 0.88);
+      padding: 4px 0;
+    }
+
+    .titleBlock {
+      position: relative;
+      z-index: 4;
+      margin-top: 54px;
+      min-height: 376px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 24px 52px 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: 58px;
+      line-height: 1.06;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: pre-line;
+      color: var(--paper);
+    }
+
+    .coralBlock {
+      position: absolute;
+      left: -52px;
+      right: -14px;
+      top: 96px;
+      height: 474px;
+      filter: url(#roughFilter);
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .coralBlock::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--coral);
+      clip-path: polygon(
+        0 0,
+        99% 0,
+        100% 80%,
+        88% 82%,
+        78% 86%,
+        67% 92%,
+        55% 96%,
+        43% 93%,
+        31% 86%,
+        16% 82%,
+        0 78%
+      );
+      box-shadow: 0 12px 0 rgba(42, 49, 64, 0.12);
+    }
+
+    .coralBlock::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      bottom: 56px;
+      width: 86px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(247, 245, 237, 0.22);
+      transform: rotate(-3deg);
+    }
+
+    .titleTag {
+      position: relative;
+      z-index: 3;
+      margin-top: 24px;
+      width: fit-content;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper);
+      padding: 12px 14px;
+      border-radius: 8px 5px 10px 6px;
+    }
+
+    .agentNote {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      bottom: 104px;
+      max-width: 315px;
+      font-size: 20px;
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(247, 245, 237, 0.86);
+      padding: 8px 0;
+    }
+
+    .right {
+      position: relative;
+      min-width: 0;
+      padding-top: 12px;
+      padding-bottom: 64px;
+    }
+
+    .updated {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(247, 245, 237, 0.88);
+      padding: 4px 0 4px 12px;
+    }
+
+    .listHalftone {
+      position: absolute;
+      right: -26px;
+      top: 78px;
+      width: 270px;
+      height: 570px;
+      opacity: 0.18;
+      pointer-events: none;
+      background-image: radial-gradient(circle, var(--ink) 0 1.6px, transparent 2.2px);
+      background-size: 10px 10px;
+      mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 100%);
+    }
+
+    .cards {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: repeat(3, 176px);
+      gap: 28px;
+      margin-top: 104px;
+    }
+
+    .card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      align-items: center;
+      gap: 22px;
+      padding: 22px 24px;
+    }
+
+    .cardShape {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 13px 7px 16px 9px;
+      box-shadow: 7px 7px 0 rgba(42, 49, 64, 0.16);
+      overflow: hidden;
+    }
+
+    .cardShape::before {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 10px;
+      width: 54px;
+      height: 18px;
+      background-image: radial-gradient(circle, rgba(42, 49, 64, 0.25) 0 1.15px, transparent 1.6px);
+      background-size: 7px 7px;
+      opacity: 0.55;
+    }
+
+    .cardShape::after {
+      content: "";
+      position: absolute;
+      left: -18px;
+      bottom: -12px;
+      width: 110px;
+      height: 28px;
+      background: rgba(255, 98, 59, 0.16);
+      border-radius: 999px;
+      transform: rotate(-4deg);
+    }
+
+    .card:nth-child(2) .cardShape { border-radius: 8px 15px 9px 14px; }
+    .card:nth-child(3) .cardShape { border-radius: 16px 8px 14px 7px; }
+    .card:nth-child(4) .cardShape { border-radius: 9px 13px 8px 15px; }
+    .card:nth-child(5) .cardShape { border-radius: 12px 9px 16px 8px; }
+
+    .num {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 14px 10px 16px 12px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .card:nth-child(2n) .num { background: var(--teal); }
+    .card:nth-child(3n) .num { background: var(--blue); }
+
+    .logoWrap {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .logoWrap img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .monogram {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .copy {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      padding-right: 8px;
+    }
+
+    .company {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      line-height: 1.1;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .headline {
+      font-size: 30px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      font-size: 18px;
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--muted);
+      max-width: 510px;
+    }
+
+    .footer {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 18px;
+      z-index: 2;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border-top: 2px solid var(--line);
+      padding-top: 8px;
+      background: rgba(247, 245, 237, 0.82);
+    }
+
+    .footerLogo {
+      width: 42px;
+      height: 34px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .source {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .series {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" id="capture">
+    <svg width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="roughFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.058" numOctaves="4" seed="11"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" scale="8"></feDisplacementMap>
+      </filter>
+    </svg>
+    <div class="halftone top"></div>
+    <div class="halftone bottomLeft"></div>
+    <div class="halftone bottomRight"></div>
+
+    <section class="layout">
+      <div class="left">
+        <div class="kicker" data-field="kicker"></div>
+        <div class="coralBlock"></div>
+        <div class="titleBlock">
+          <h1 data-field="title"></h1>
+          <div class="titleTag" data-field="tag"></div>
+        </div>
+        <div class="agentNote" data-field="note"></div>
+      </div>
+
+      <div class="right">
+        <div class="updated" data-field="updated"></div>
+        <div class="listHalftone"></div>
+        <section class="cards" id="cards"></section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <img class="footerLogo" data-field="footerLogo" src="assets/nghienai-logo-mark.svg" alt="NghienAI logo mark">
+      <div class="source" data-field="source"></div>
+      <div class="series" data-field="series"></div>
+    </footer>
+  </main>
+
+  <!-- NG_DATA -->
+  <script>
+    const fallbackSpec = {
+      series: { kicker: "Ngó Nghiên by Nghiên AI", footerLabel: "Ngó Nghiên" },
+      title: {
+        text: "AI hôm nay\nCó gì mới?",
+        tag: "Daily AI Recap",
+        note: "5 cập nhật đáng chú ý cho builder và operator."
+      },
+      style: { logo: "assets/nghienai-logo-mark.svg" },
+      meta: { updated: "", source: "" },
+      items: []
+    };
+
+    function readSpec() {
+      const node = document.getElementById("ng-data");
+      if (!node) return fallbackSpec;
+      try {
+        return { ...fallbackSpec, ...JSON.parse(node.textContent) };
+      } catch (error) {
+        return fallbackSpec;
+      }
+    }
+
+    function setText(selector, value) {
+      const node = document.querySelector(selector);
+      if (node) node.textContent = value || "";
+    }
+
+    function itemLogo(item) {
+      if (item.logo) {
+        return `<img src="${item.logo}" alt="${item.company || "Logo"}">`;
+      }
+      const letter = (item.monogram || item.company || "?").slice(0, 1);
+      return `<div class="monogram">${letter}</div>`;
+    }
+
+    const spec = readSpec();
+    setText('[data-field="kicker"]', spec.series?.kicker);
+    setText('[data-field="title"]', spec.title?.text);
+    setText('[data-field="tag"]', spec.title?.tag);
+    setText('[data-field="note"]', spec.title?.note);
+    setText('[data-field="updated"]', spec.meta?.updated);
+    setText('[data-field="source"]', spec.meta?.source ? `Source: ${spec.meta.source}` : "");
+    setText('[data-field="series"]', spec.series?.footerLabel);
+
+    const footerLogo = document.querySelector('[data-field="footerLogo"]');
+    if (footerLogo && spec.style?.logo) footerLogo.src = spec.style.logo;
+
+    const cards = document.getElementById("cards");
+    cards.innerHTML = "";
+    (spec.items || []).slice(0, 3).forEach((item, index) => {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = `
+        <div class="cardShape"></div>
+        <div class="num">${item.number || index + 1}</div>
+        <div class="logoWrap">${itemLogo(item)}</div>
+        <div class="copy">
+          <div class="company">${item.company || ""}</div>
+          <div class="headline">${item.headline || ""}</div>
+          <div class="desc">${item.desc || ""}</div>
+        </div>
+      `;
+      cards.appendChild(el);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "OpenAI",
+    "url": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openai.svg",
+    "source": "LobeHub Icons",
+    "provider": "lobehub",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/openai.svg",
+    "status": "downloaded",
+    "error": ""
+  },
+  {
+    "name": "Perplexity",
+    "url": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/perplexity.svg",
+    "source": "LobeHub Icons",
+    "provider": "lobehub",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/perplexity.svg",
+    "status": "downloaded",
+    "error": ""
+  },
+  {
+    "name": "Cerebras",
+    "url": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cerebras.svg",
+    "source": "LobeHub Icons",
+    "provider": "lobehub",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/cerebras.svg",
+    "status": "downloaded",
+    "error": ""
+  },
+  {
+    "name": "Anthropic",
+    "url": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/anthropic.svg",
+    "source": "LobeHub Icons",
+    "provider": "lobehub",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/anthropic.svg",
+    "status": "downloaded",
+    "error": ""
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/huggingface.svg",
+    "source": "LobeHub Icons",
+    "provider": "lobehub",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/huggingface.svg",
+    "status": "downloaded",
+    "error": ""
+  },
+  {
+    "name": "Meta",
+    "url": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/meta.svg",
+    "source": "LobeHub Icons",
+    "provider": "lobehub",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/meta.svg",
+    "status": "downloaded",
+    "error": ""
+  },
+  {
+    "name": "Google Chrome",
+    "url": "https://cdn.simpleicons.org/googlechrome/000000",
+    "source": "Simple Icons CDN",
+    "provider": "simple-icons",
+    "variant": "mono",
+    "usage_note": "editorial identifier, not endorsement",
+    "file": "/Users/khaihoan/Documents/Ngo-Nghien-App/assets/logos/chrome.svg",
+    "status": "downloaded",
+    "error": ""
+  }
+]

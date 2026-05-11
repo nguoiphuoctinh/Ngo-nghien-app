@@ -1,0 +1,67 @@
+{
+  "canvas": { "width": 1200, "height": 900, "ratio": "4:3" },
+  "series": {
+    "kicker": "Ngó Nghiên by Nghiên AI",
+    "footerLabel": "Ngó Nghiên"
+  },
+  "title": {
+    "text": "Codex\nchạy trong Chrome",
+    "sourceItem": 1,
+    "tag": "Daily AI Recap",
+    "note": "5 cập nhật đáng chú ý về coding agent, Meta agent, funding, ads và malware."
+  },
+  "layout": {
+    "type": "two-panel",
+    "left": "hero",
+    "right": "stacked-news-list",
+    "footer": "bottom-tight"
+  },
+  "style": {
+    "theme": "nghienai-halftone-human",
+    "titleFont": "IBM Plex Sans",
+    "titleWeight": 800,
+    "background": "halftone-bottom-weighted",
+    "cardShape": "human-layer"
+  },
+  "meta": {
+    "updated": "11.05.2026",
+    "source": "OpenAI, Google Chrome, Meta, Bloomberg/Reuters/TechCrunch, Axios, ProbablyPwned"
+  },
+  "items": [
+    {
+      "number": 1,
+      "company": "OpenAI Codex",
+      "headline": "Codex chạy trực tiếp trong Chrome",
+      "desc": "Coding agent bước vào môi trường multi-tab, form và data flow thật.",
+      "logoKey": "chrome"
+    },
+    {
+      "number": 2,
+      "company": "Meta",
+      "headline": "Meta giới thiệu AI mua sắm",
+      "desc": "Meta nối model mới với assistant cá nhân hóa và shopping trên Instagram.",
+      "logoKey": "meta"
+    },
+    {
+      "number": 3,
+      "company": "Anthropic",
+      "headline": "Anthropic được định giá $900B",
+      "desc": "Các funding offers cho thấy thị trường đặt cược cực lớn vào Claude.",
+      "logoKey": "anthropic"
+    },
+    {
+      "number": 4,
+      "company": "OpenAI",
+      "headline": "ChatGPT bắt đầu có quảng cáo",
+      "desc": "Advertiser ở Mỹ tự mua ads qua beta self-serve, thêm CPC bidding.",
+      "logoKey": "openai"
+    },
+    {
+      "number": 5,
+      "company": "Hugging Face",
+      "headline": "Repo OpenAI giả phát tán mã độc",
+      "desc": "Repository giả trên Hugging Face đạt khoảng 244K downloads trước khi bị gỡ.",
+      "logoKey": "huggingface"
+    }
+  ]
+}

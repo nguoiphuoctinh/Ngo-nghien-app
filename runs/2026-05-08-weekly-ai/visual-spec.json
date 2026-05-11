@@ -1,0 +1,67 @@
+{
+  "canvas": { "width": 1200, "height": 900, "ratio": "4:3" },
+  "series": {
+    "kicker": "Ngó Nghiên by Nghiên AI",
+    "footerLabel": "Ngó Nghiên"
+  },
+  "title": {
+    "text": "AI tuần này\nvào hạ tầng thật",
+    "sourceItem": 1,
+    "tag": "Weekly AI Recap",
+    "note": "5 tin AI nóng nhất tuần qua cho builder và operator."
+  },
+  "layout": {
+    "type": "two-panel",
+    "left": "hero",
+    "right": "stacked-news-list",
+    "footer": "bottom-tight"
+  },
+  "style": {
+    "theme": "nghienai-halftone-human",
+    "titleFont": "IBM Plex Sans",
+    "titleWeight": 800,
+    "background": "halftone-bottom-weighted",
+    "cardShape": "human-layer"
+  },
+  "meta": {
+    "updated": "May 8, 2026",
+    "source": "OpenAI, NIST, War Department, Anthropic, xAI"
+  },
+  "items": [
+    {
+      "number": 1,
+      "company": "OpenAI",
+      "headline": "GPT-5.5 là model mặc định của ChatGPT",
+      "desc": "Giảm 52.5% hallucinated claims trên prompt high-stakes; GPT-5.5-Cyber mở cho defender.",
+      "logoKey": "openai"
+    },
+    {
+      "number": 2,
+      "company": "CAISI / NIST",
+      "headline": "Chính phủ Mỹ được test trước AI",
+      "desc": "Google DeepMind, Microsoft và xAI tham gia pre-deployment evaluation.",
+      "logoKey": "google"
+    },
+    {
+      "number": 3,
+      "company": "Pentagon AI",
+      "headline": "Đưa AI vào hạ tầng Quốc Phòng",
+      "desc": "SpaceX, OpenAI, Google, NVIDIA, Reflection, Microsoft, AWS và Oracle vào IL6/IL7.",
+      "logoKey": "nvidia"
+    },
+    {
+      "number": 4,
+      "company": "Anthropic",
+      "headline": "Anthropic lập công ty AI mới",
+      "desc": "Cùng Blackstone, H&F, Goldman Sachs; sau đó thêm compute và nâng Claude limits.",
+      "logoKey": "anthropic"
+    },
+    {
+      "number": 5,
+      "company": "xAI Grok",
+      "headline": "xAI tung Grok 4.3",
+      "desc": "$1.25/1M input token, $2.50/1M output token cho agentic workloads.",
+      "logoKey": "grok"
+    }
+  ]
+}

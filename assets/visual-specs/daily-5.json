@@ -1,0 +1,67 @@
+{
+  "canvas": { "width": 1200, "height": 900, "ratio": "4:3" },
+  "series": {
+    "kicker": "Ngó Nghiên by Nghiên AI",
+    "footerLabel": "Ngó Nghiên"
+  },
+  "title": {
+    "text": "Codex\nChrome",
+    "sourceItem": 1,
+    "tag": "Daily AI Recap",
+    "note": "5 cập nhật đáng chú ý cho builder và operator."
+  },
+  "layout": {
+    "type": "two-panel",
+    "left": "hero",
+    "right": "stacked-news-list",
+    "footer": "bottom-tight"
+  },
+  "style": {
+    "theme": "nghienai-halftone-human",
+    "titleFont": "IBM Plex Sans",
+    "titleWeight": 800,
+    "background": "halftone-bottom-weighted",
+    "cardShape": "human-layer"
+  },
+  "meta": {
+    "updated": "May 8, 2026",
+    "source": "OpenAI, Lovable, Anthropic, ClaudeDevs trên X"
+  },
+  "items": [
+    {
+      "number": 1,
+      "company": "OpenAI Codex",
+      "headline": "Codex chạy trực tiếp trong Chrome",
+      "desc": "Làm việc với app/site, nhiều tab background, không chiếm quyền trình duyệt.",
+      "logoKey": "openai"
+    },
+    {
+      "number": 2,
+      "company": "OpenAI API",
+      "headline": "GPT-Realtime-2 vào voice agents",
+      "desc": "Đưa năng lực suy luận cấp GPT-5 vào hội thoại realtime.",
+      "logoKey": "openai"
+    },
+    {
+      "number": 3,
+      "company": "Lovable MCP",
+      "headline": "Lovable mở MCP server",
+      "desc": "Tạo, chỉnh sửa và deploy app từ terminal hoặc AI agent.",
+      "logoKey": "lovable"
+    },
+    {
+      "number": 4,
+      "company": "Claude Code",
+      "headline": "Claude tăng limit Code và API",
+      "desc": "Pro, Max, Team, Enterprise và Opus API đều được nâng quota.",
+      "logoKey": "claude"
+    },
+    {
+      "number": 5,
+      "company": "Anthropic x SpaceX",
+      "headline": "Anthropic bắt tay SpaceX tăng compute",
+      "desc": "Thêm compute giúp Claude Code và API ổn định hơn cho task dài.",
+      "logoKey": "anthropic"
+    }
+  ]
+}

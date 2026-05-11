@@ -1,0 +1,202 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-05-08",
+  "purpose": "Whitelist-first radar sources for Ngó Nghiên Daily News.",
+  "tiers": [
+    {
+      "name": "Mega Giants",
+      "tier": 1,
+      "sources": [
+        {
+          "company": "OpenAI",
+          "x_accounts": {
+            "official": ["@OpenAI"],
+            "satellite": ["@OpenAIDevs", "@OpenAINewsroom"],
+            "founder": ["@sama"]
+          },
+          "track": ["ChatGPT", "OpenAI API", "Codex", "Sora", "Realtime", "agents", "models"]
+        },
+        {
+          "company": "xAI",
+          "x_accounts": {
+            "official": ["@xai"],
+            "satellite": ["@grok"],
+            "founder": ["@elonmusk"]
+          },
+          "track": ["Grok", "xAI API", "models", "agents"]
+        },
+        {
+          "company": "Google DeepMind / Google AI",
+          "x_accounts": {
+            "official": ["@GoogleDeepMind"],
+            "satellite": ["@GoogleAI"],
+            "founder": ["@demishassabis"]
+          },
+          "track": ["Gemini", "DeepMind", "Google AI", "models", "agents", "Workspace AI"]
+        },
+        {
+          "company": "Meta AI",
+          "x_accounts": {
+            "official": ["@AIatMeta"],
+            "satellite": ["@Meta"],
+            "scientist": ["@ylecun"]
+          },
+          "track": ["Llama", "Meta AI", "open-source models"]
+        },
+        {
+          "company": "NVIDIA",
+          "x_accounts": {
+            "official": ["@nvidia"],
+            "satellite": ["@NVIDIAAI"]
+          },
+          "track": ["GPU", "AI infra", "Blackwell", "CUDA", "NIM", "models"]
+        },
+        {
+          "company": "Microsoft",
+          "x_accounts": {
+            "official": ["@Microsoft"],
+            "satellite": ["@copilot", "@MicrosoftCopilot"]
+          },
+          "track": ["Copilot", "Azure AI", "Microsoft 365 Copilot", "GitHub Copilot"]
+        }
+      ]
+    },
+    {
+      "name": "Large Players",
+      "tier": 2,
+      "sources": [
+        {
+          "company": "Anthropic",
+          "x_accounts": {
+            "official": ["@AnthropicAI"],
+            "satellite": ["@claudeai"],
+            "founder": ["@DarioAmodei"]
+          },
+          "track": ["Claude", "Claude Code", "Opus", "Sonnet", "API", "agents"]
+        },
+        {
+          "company": "Mistral AI",
+          "x_accounts": {
+            "official": ["@MistralAI"],
+            "founder": ["@arthurmensch"]
+          },
+          "track": ["Mistral", "Le Chat", "La Plateforme", "models"]
+        },
+        {
+          "company": "Perplexity AI",
+          "x_accounts": {
+            "official": ["@perplexity_ai"],
+            "satellite": ["@AskPerplexity"]
+          },
+          "track": ["Perplexity", "Comet", "search", "agents"]
+        },
+        {
+          "company": "Hugging Face",
+          "x_accounts": {
+            "official": ["@HuggingFace"],
+            "satellite": ["@HuggingFaceHUB"],
+            "founder": ["@julien_c"]
+          },
+          "track": ["Hub", "Transformers", "open-source models", "datasets"]
+        },
+        {
+          "company": "Zhipu AI",
+          "x_accounts": {
+            "official": ["@ZhipuAI", "@Zai_org"]
+          },
+          "track": ["GLM", "GLM-5", "models"]
+        },
+        {
+          "company": "Alibaba Qwen",
+          "x_accounts": {
+            "official": ["@Alibaba_Qwen"]
+          },
+          "track": ["Qwen", "Qwen3", "Qwen3.5", "Qwen3.6", "models"]
+        },
+        {
+          "company": "DeepSeek AI",
+          "x_accounts": {
+            "official": ["@deepseek_ai"]
+          },
+          "track": ["DeepSeek", "DeepSeek-V3", "DeepSeek-V4", "models"]
+        },
+        {
+          "company": "Moonshot AI",
+          "x_accounts": {
+            "official": ["@Kimi_Moonshot"]
+          },
+          "track": ["Kimi", "Kimi K2.5", "Kimi K2.6", "models"]
+        },
+        {
+          "company": "MiniMax AI",
+          "x_accounts": {
+            "official": ["@MiniMax_AI"]
+          },
+          "track": ["MiniMax", "M2", "models", "agents"]
+        },
+        {
+          "company": "Baidu",
+          "x_accounts": {
+            "official": ["@Baidu_Inc"]
+          },
+          "track": ["ERNIE", "ERNIE Bot", "models"]
+        },
+        {
+          "company": "Tencent AI",
+          "x_accounts": {
+            "official": ["@TencentAI_News"]
+          },
+          "track": ["Hunyuan", "Tencent AI", "models"]
+        },
+        {
+          "company": "01.AI",
+          "x_accounts": {
+            "official": ["@01AI_Yi"]
+          },
+          "track": ["Yi", "01.AI", "models"]
+        },
+        {
+          "company": "ByteDance",
+          "x_accounts": {
+            "satellite": ["@ByteplusAIDevs"]
+          },
+          "track": ["Seedance", "Seedream", "BytePlus AI"]
+        },
+        {
+          "company": "Kuaishou Kling AI",
+          "x_accounts": {},
+          "track": ["Kling", "Kling AI", "video generation"],
+          "note": "No strong verified official X account; use official website/domestic sources when needed."
+        },
+        {
+          "company": "Shengshu AI / Vidu",
+          "x_accounts": {
+            "official": ["@ViduAI_official"],
+            "satellite": ["@Shengshu_ai"]
+          },
+          "track": ["Vidu", "video generation"]
+        }
+      ]
+    },
+    {
+      "name": "Emerging Startups",
+      "tier": 3,
+      "sources": [
+        { "company": "ElevenLabs", "x_accounts": { "official": ["@elevenlabs"] }, "track": ["voice", "audio", "agents"] },
+        { "company": "Groq", "x_accounts": { "official": ["@GroqInc"] }, "track": ["inference", "LPU", "API"] },
+        { "company": "Lovable", "x_accounts": { "official": ["@lovable"], "satellite": ["@lovable_dev"] }, "track": ["app builder", "MCP", "agents"] },
+        { "company": "Cursor", "x_accounts": { "official": ["@cursor_ai"] }, "track": ["coding agent", "IDE"] },
+        { "company": "Runway ML", "x_accounts": { "official": ["@runwayml"] }, "track": ["video generation", "creative tools"] },
+        { "company": "Midjourney", "x_accounts": { "official": ["@midjourney"], "founder": ["@DavidSHolz"] }, "track": ["image generation"] },
+        { "company": "Stability AI", "x_accounts": { "official": ["@StabilityAI"] }, "track": ["image generation", "open models"] },
+        { "company": "Character.AI", "x_accounts": { "official": ["@character_ai"] }, "track": ["consumer AI", "characters"] },
+        { "company": "Together AI", "x_accounts": { "official": ["@together_ai"] }, "track": ["inference", "open models"] },
+        { "company": "Replicate", "x_accounts": { "official": ["@replicate"] }, "track": ["model hosting", "API"] },
+        { "company": "Fireworks AI", "x_accounts": { "official": ["@fireworks_ai"] }, "track": ["inference", "API"] },
+        { "company": "Cohere", "x_accounts": { "official": ["@cohere"], "satellite": ["@CohereForAI"] }, "track": ["enterprise AI", "models"] },
+        { "company": "GitHub Copilot", "x_accounts": { "official": ["@github", "@GitHubCopilot"] }, "track": ["coding agent", "developer tools"] },
+        { "company": "Ollama", "x_accounts": { "official": ["@ollama"] }, "track": ["local models", "developer tools"] }
+      ]
+    }
+  ]
+}
